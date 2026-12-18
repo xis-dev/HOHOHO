@@ -91,6 +91,14 @@ crashlytics-build.properties
 # TestRunner generated files
 InitTestScene*.unity*
 
+# Addons
+.agents/
+**/.agents/
+.claude/
+**/.claude/
+.idea/
+**/.idea/
+
 # Addressables default ignores, before user customizations
 /ServerData
 /[Aa]ssets/StreamingAssets/aa*
