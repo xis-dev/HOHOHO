@@ -42,6 +42,12 @@ public class GameManager : MonoBehaviour
     public PlayableArea ActiveArea => _activeArea;
     public PlayerCharacter Player => _player;
 
+    public bool IsTransitioning => _isTransitioning;
+    public bool IsAreaActive(PlayableArea area)
+    {
+        return area && area == _activeArea && _player && area.Contains(_player.transform.position);
+    }
+
     private void Awake()
     {
         if (!Instance)
@@ -107,7 +113,9 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (_isGameOver || _isTransitioning || Keyboard.current == null) return;
+        if (_isGameOver || _isTransitioning) return;
+        UpdateActiveArea();
+        if (Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame) SetPaused(!_isPaused);
     }
 
@@ -297,9 +305,30 @@ public class GameManager : MonoBehaviour
         return areas.FirstOrDefault(area => area.Contains(position));
     }
 
+    private void UpdateActiveArea()
+    {
+        if (!_player) return;
+
+        Vector3 playerPosition = _player.transform.position;
+        if (_activeArea && _activeArea.Contains(playerPosition)) return;
+
+        PlayableArea area = FindAreaAt(playerPosition);
+        if (area == _activeArea) return;
+
+        _activeArea = area;
+        UpdateCameraConfiner();
+    }
+
     private void UpdateCameraConfiner()
     {
-        if (!_confiner || !_activeArea) return;
+        if (!_confiner) return;
+        if (!_activeArea)
+        {
+            _confiner.BoundingShape2D = null;
+            _confiner.InvalidateBoundingShapeCache();
+            return;
+        }
+
         if (!_activeArea.AreaBounds)
         {
             Debug.LogError($"[GameManager] Playable area '{_activeArea.name}' has no bounds for the camera confiner.", _activeArea);

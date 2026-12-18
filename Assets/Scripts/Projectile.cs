@@ -22,7 +22,6 @@ public class Projectile : MonoBehaviour
         Health health = other.GetComponentInParent<Health>();
         if (health)
         {
-            if ((_targetLayers.value & (1 << health.gameObject.layer)) == 0) return;
             health.DealDamage(damage);
         }
         

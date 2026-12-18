@@ -27,6 +27,7 @@ public class EnemyChaser : MonoBehaviour
     private PlatformGrid.Edge _edge;
     private Vector2Int _startCell;
     private bool _reportedMissingGrid;
+    private PlayableArea _playableArea;
 
     private const float GroundCheckDistance = 0.1f;
     private const float GroundCheckOffset = 0.05f;
@@ -36,6 +37,7 @@ public class EnemyChaser : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _groundCollider = GetComponent<Collider2D>();
+        _playableArea = GetComponentInParent<PlayableArea>();
     }
 
     private void Start()
@@ -68,6 +70,13 @@ public class EnemyChaser : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_playableArea && GameManager.Instance && !_playableArea.IsActive)
+        {
+            _rb.linearVelocityX = 0f;
+            _needsPlan = true;
+            return;
+        }
+
         if (!grid) ResolveGridForPosition();
         if (!grid || !grid.IsBaked)
         {

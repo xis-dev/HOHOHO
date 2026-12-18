@@ -22,6 +22,6 @@
 - [x] Teleport to home levels
 
 ## UI
-- [ ] Main-Menu
-- [ ] Pause Menu
+- [x] Main-Menu
+- [x] Pause Menu
 - [x] Health/Presents

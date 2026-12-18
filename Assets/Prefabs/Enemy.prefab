@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 5742214910901285034}
   - component: {fileID: 8020971041344343416}
   - component: {fileID: 2887215887818056922}
+  - component: {fileID: 4929735955482628480}
   m_Layer: 10
   m_Name: Enemy
   m_TagString: Untagged
@@ -305,7 +306,12 @@ MonoBehaviour:
     m_Bits: 64
   lookAheadDistance: 0.65
   groundCheckDistance: 1.25
-  shootingInterval: 3.5
+  sightRange: 8
+  onlySeeFront: 1
+  minShootInterval: 1.6
+  maxShootInterval: 2.6
+  windupDuration: 0.45
+  windupColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!61 &5905148856239258304
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -412,3 +418,23 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   projectileDamageOverride: 1
+--- !u!114 &4929735955482628480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4238589503033300866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b91e59e98b4270a8daf17fa2381706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PresentBurst
+  presentPrefab: {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
+  count: 1
+  maxPerBurst: 8
+  spawnPoint: {fileID: 5459389003025847756}
+  speedRange: {x: 3, y: 6}
+  spreadAngle: 50
+  maxSpin: 360
+  despawnAfter: 0

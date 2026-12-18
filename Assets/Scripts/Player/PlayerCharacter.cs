@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,7 +17,17 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private uint doubleJumps = 1;
     [SerializeField] private Transform feetPosition;
     [SerializeField] private LayerMask groundLayer;
-    
+
+    [Header("Damage Feedback")]
+    [SerializeField] private CinemachineImpulseSource impulseSource;   
+    [SerializeField] private float damageShakeForce = 0.5f;
+    [SerializeField] private PresentBurst damageBurst;                 
+
+    [Header("Aim Assist")]
+    [SerializeField] private LayerMask aimAssistTargetLayers;          // the enemy layer
+    [SerializeField, Range(0f, 45f)] private float aimAssistAngle = 20f; // half-angle of the cone around your facing direction
+    [SerializeField, Min(0f)] private float aimAssistRange = 10f;
+
     private GameplayActions _gameplayActions;
 
     private Rigidbody2D _rb;
@@ -41,6 +52,7 @@ public class PlayerCharacter : MonoBehaviour
     private bool _isFacingLeft;
     private bool _gameplayInputEnabled = true;
     private readonly HashSet<Door> _nearbyDoors = new HashSet<Door>();
+    private readonly Collider2D[] _aimAssistHits = new Collider2D[16];
 
     private const float GroundCheckDistance = 0.1f;
     private const float GroundCheckOffset = 0.05f;
@@ -63,6 +75,9 @@ public class PlayerCharacter : MonoBehaviour
         _shooter = GetComponent<Shooter>();
         _collisionDmgDest = GetComponentInChildren<CollisionDamageDest>();
         _picker = GetComponentInChildren<PickupComponent>();
+
+        if (!impulseSource) impulseSource = GetComponent<CinemachineImpulseSource>();
+        if (!damageBurst) damageBurst = GetComponentInChildren<PresentBurst>();
         
         _picker.OnPicked += HandlePickup;
         
@@ -70,6 +85,7 @@ public class PlayerCharacter : MonoBehaviour
         _collisionDmgDest.OnInvulnerabilityChanged += HandleInvulnerabilityChanged;
         _health.OnDamaged += OnTakeDamage;
         _health.SetHealth(1.0f);
+
     }
 
     private void HandlePickup(Pickup pickup)
@@ -102,6 +118,8 @@ public class PlayerCharacter : MonoBehaviour
         _rb.AddForce(direction * collisionKnockbackForce, ForceMode2D.Impulse);
         _knockbackTimeRemaining = collisionKnockbackDuration;
         SetFacingDirection(direction.x);
+        
+        impulseSource?.GenerateImpulseWithForce(damageShakeForce);
     }
 
     private void HandleInvulnerabilityChanged(bool isInvulnerable)
@@ -199,6 +217,7 @@ public class PlayerCharacter : MonoBehaviour
         {
             _gameplayActions.Player.Jump.performed -= OnJumpPerformed;
             _gameplayActions.Player.Shoot.performed -= OnShootPerformed;
+            _gameplayActions.Player.Interact.performed -= OnInteractPerformed;
             _gameplayActions.Disable();
             _gameplayActions.Dispose();
         }
@@ -209,14 +228,70 @@ public class PlayerCharacter : MonoBehaviour
     {
         var color = Vector3.Lerp(new Vector3(1, 0, 0), new Vector3(0, 1, 0), _health.CurrentHealth / _health.MaxHealth);
         _sr.color = new Color(color.x, color.y, color.z);
+
+        damageBurst?.Spawn(Mathf.Max(1, Mathf.RoundToInt(dmg)));
+        
+        impulseSource?.GenerateImpulseWithForce(damageShakeForce);
     }
 
     
     private void OnShootPerformed(InputAction.CallbackContext obj)
     {
         if (!_gameplayInputEnabled) return;
-        _shooter.Shoot();
+
+        if (TryGetAimAssistTarget(out Vector2 target))
+        {
+            _shooter.ShootAt(target);
+        }
+        else
+        {
+            // An earlier assisted shot leaves the shot point rotated; put it back before a normal shot.
+            _shooter.SetFacingDirection(_isFacingLeft);
+            _shooter.Shoot();
+        }
     }
+
+    // Finds the enemy closest to the line you're facing, within a small cone, with a clear line of fire.
+    private bool TryGetAimAssistTarget(out Vector2 target)
+    {
+        target = default;
+        if (aimAssistTargetLayers.value == 0 || aimAssistAngle <= 0f) return false;
+
+        Vector2 origin = _groundCollider ? (Vector2)_groundCollider.bounds.center : (Vector2)transform.position;
+        Vector2 forward = _isFacingLeft ? Vector2.left : Vector2.right;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(aimAssistTargetLayers);
+        filter.useTriggers = true;
+        int count = Physics2D.OverlapCircle(origin, aimAssistRange, filter, _aimAssistHits);
+
+        float bestScore = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D hit = _aimAssistHits[i];
+            if (!hit || !hit.GetComponentInParent<Enemy>()) continue;
+
+            Vector2 point = hit.bounds.center;
+            Vector2 toTarget = point - origin;
+            float distance = toTarget.magnitude;
+            if (distance < 0.01f) continue;
+
+            float angle = Vector2.Angle(forward, toTarget);
+            if (angle > aimAssistAngle) continue;
+            if (Physics2D.Raycast(origin, toTarget / distance, distance, groundLayer)) continue;
+
+            // Prefer targets that are both well aligned and close.
+            float score = angle / aimAssistAngle + distance / Mathf.Max(0.01f, aimAssistRange);
+            if (score < bestScore)
+            {
+                bestScore = score;
+                target = point;
+            }
+        }
+
+        return bestScore < float.MaxValue;
+    }
+
     private void OnJumpPerformed(InputAction.CallbackContext obj)
     {
         if (!_gameplayInputEnabled) return;
