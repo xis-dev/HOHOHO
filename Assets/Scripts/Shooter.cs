@@ -7,6 +7,7 @@ public class Shooter : MonoBehaviour
     [SerializeField, Min(0f)] private float shotCooldown = 0.5f;
     [SerializeField] private Transform shotPoint;
     [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private LayerMask projectileTargetLayers;
     [SerializeField] private float projectileDamageOverride = -1f;
 
     private bool _canShoot = true;
@@ -65,6 +66,13 @@ public class Shooter : MonoBehaviour
     private void Shoot(float damageOverride)
     {
         if (!_canShoot) return;
+        if (projectileTargetLayers.value == 0)
+        {
+            Debug.LogError("[Shooter] Projectile target layers are not assigned.", this);
+            return;
+        }
+        
+
         if (!shotPoint)
         {
             Debug.LogError("[Shooter] Shot point is not assigned.", this);
@@ -86,16 +94,17 @@ public class Shooter : MonoBehaviour
             return;
         }
 
+        Projectile projectileComponent = projectile.GetComponent<Projectile>();
+        if (!projectileComponent)
+        {
+            Debug.LogError("[Shooter] Projectile prefab has no Projectile component.", projectile);
+            Destroy(projectile);
+            return;
+        }
+
+        projectileComponent.SetTargetLayers(projectileTargetLayers);
         if (damageOverride >= 0f)
         {
-            Projectile projectileComponent = projectile.GetComponent<Projectile>();
-            if (!projectileComponent)
-            {
-                Debug.LogError("[Shooter] Projectile prefab has no Projectile component.", projectile);
-                Destroy(projectile);
-                return;
-            }
-
             projectileComponent.SetDamage(damageOverride);
         }
 

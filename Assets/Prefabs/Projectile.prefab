@@ -145,7 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 10
   damage: 15
-  lifetime: 1.5
+  lifetime: 3
 --- !u!50 &-4080542683243413101
 Rigidbody2D:
   serializedVersion: 5

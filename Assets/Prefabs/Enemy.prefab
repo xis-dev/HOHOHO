@@ -305,7 +305,7 @@ MonoBehaviour:
     m_Bits: 64
   lookAheadDistance: 0.65
   groundCheckDistance: 1.25
-  shootingInterval: 2
+  shootingInterval: 3.5
 --- !u!61 &5905148856239258304
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -408,4 +408,7 @@ MonoBehaviour:
   shotCooldown: 0.5
   shotPoint: {fileID: 4759271252564195944}
   bulletPrefab: {fileID: 3656531708075388917, guid: 454f5488d74b1d4f5afacf1db49c7f6f, type: 3}
+  projectileTargetLayers:
+    serializedVersion: 2
+    m_Bits: 768
   projectileDamageOverride: 1

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using TMPro;
 using Unity.Cinemachine;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
@@ -24,6 +25,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button pauseMainMenuButton;
     [SerializeField] private Button gameOverRestartButton;
     [SerializeField] private Button gameOverMainMenuButton;
+    [SerializeField] private TMP_Text playerHealthText;
+    [SerializeField] private Text gameOverMessageText;
 
     private PlayerCharacter _player;
     private Health _playerHealth;
@@ -85,6 +88,8 @@ public class GameManager : MonoBehaviour
         if (_playerHealth)
         {
             _playerHealth.OnDeath += HandlePlayerDeath;
+            _playerHealth.OnHealthChanged += HandlePlayerHealthChanged;
+            HandlePlayerHealthChanged(_playerHealth.CurrentHealth, _playerHealth.MaxHealth);
         }
         else
         {
@@ -108,7 +113,11 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_playerHealth) _playerHealth.OnDeath -= HandlePlayerDeath;
+        if (_playerHealth)
+        {
+            _playerHealth.OnDeath -= HandlePlayerDeath;
+            _playerHealth.OnHealthChanged -= HandlePlayerHealthChanged;
+        }
         if (Instance == this)
         {
             Time.timeScale = 1f;
@@ -146,10 +155,19 @@ public class GameManager : MonoBehaviour
         ShowGameOver();
     }
 
+    private void HandlePlayerHealthChanged(float currentHealth, float _)
+    {
+        if (playerHealthText) playerHealthText.text = ((int)currentHealth).ToString();
+    }
+
     private void ShowGameOver()
     {
         _isGameOver = true;
         _isPaused = false;
+        if (gameOverMessageText && _playerHealth)
+        {
+            gameOverMessageText.text = $"Max presents stolen: {(int)_playerHealth.MaxHealth}";
+        }
         if (pauseMenuRoot) pauseMenuRoot.SetActive(false);
         if (gameOverMenuRoot) gameOverMenuRoot.SetActive(true);
         if (_player) _player.SetGameplayInputEnabled(false);
@@ -239,6 +257,9 @@ public class GameManager : MonoBehaviour
 
         if (gameOverMainMenuButton) gameOverMainMenuButton.onClick.AddListener(ReturnToMainMenu);
         else Debug.LogError("[GameManager] Game over main menu button is not assigned.", this);
+
+        if (!playerHealthText) Debug.LogError("[GameManager] Player health text is not assigned.", this);
+        if (!gameOverMessageText) Debug.LogError("[GameManager] Game over message text is not assigned.", this);
     }
 
     private IEnumerator FadeTo(float targetAlpha)

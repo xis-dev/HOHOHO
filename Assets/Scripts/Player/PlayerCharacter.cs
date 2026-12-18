@@ -1,11 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
-using TMPro;
-using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
 public class PlayerCharacter : MonoBehaviour
@@ -20,10 +16,6 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private uint doubleJumps = 1;
     [SerializeField] private Transform feetPosition;
     [SerializeField] private LayerMask groundLayer;
-    
-    [SerializeField] private TMP_Text presentCounter;
-    
-    
     
     private GameplayActions _gameplayActions;
 
@@ -76,15 +68,8 @@ public class PlayerCharacter : MonoBehaviour
         
         _collisionDmgDest.OnDamaged += HandleCollisionDamage;
         _collisionDmgDest.OnInvulnerabilityChanged += HandleInvulnerabilityChanged;
-        
         _health.OnDamaged += OnTakeDamage;
-        _health.OnHealthChanged += OnHealthChanged;
         _health.SetHealth(1.0f);
-    }
-
-    private void OnHealthChanged(float current, float max)
-    {
-        if (presentCounter) presentCounter.text = ((int)current).ToString();
     }
 
     private void HandlePickup(Pickup pickup)
@@ -208,7 +193,6 @@ public class PlayerCharacter : MonoBehaviour
         if (_health)
         {
             _health.OnDamaged -= OnTakeDamage;
-            _health.OnHealthChanged -= OnHealthChanged;
         }
 
         if (_gameplayActions != null)
