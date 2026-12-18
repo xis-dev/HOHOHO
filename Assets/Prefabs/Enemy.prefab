@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &190735226368025847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4759271252564195944}
+  m_Layer: 10
+  m_Name: ShotPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4759271252564195944
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190735226368025847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.65, y: 0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5459389003025847756}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &280052226021565412
 GameObject:
   m_ObjectHideFlags: 0
@@ -109,6 +140,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5459389003025847756}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4195750043884089129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8446032217038438580}
+  m_Layer: 10
+  m_Name: GroundLookAhead
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8446032217038438580
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4195750043884089129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7, y: -0.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5459389003025847756}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4238589503033300866
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,6 +186,7 @@ GameObject:
   - component: {fileID: 5905148856239258304}
   - component: {fileID: 5742214910901285034}
   - component: {fileID: 8020971041344343416}
+  - component: {fileID: 2887215887818056922}
   m_Layer: 10
   m_Name: Enemy
   m_TagString: Untagged
@@ -146,6 +209,8 @@ Transform:
   m_Children:
   - {fileID: 1325228000979201699}
   - {fileID: 8747927741765568375}
+  - {fileID: 8446032217038438580}
+  - {fileID: 4759271252564195944}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2380519160852045300
@@ -233,8 +298,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dff58341ee74b909cc2c25268ffbdd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  moveSpeed: 0
-  lookAheadPos: {fileID: 0}
+  moveSpeed: 1.5
+  lookAheadPos: {fileID: 8446032217038438580}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  lookAheadDistance: 0.65
+  groundCheckDistance: 1.25
+  shootingInterval: 2
 --- !u!61 &5905148856239258304
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -322,3 +393,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollisionDamageSource
   damage: 1
   cooldownOnHit: 0
+--- !u!114 &2887215887818056922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4238589503033300866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95bf4bb1121e47e196ce0364a6fdb7a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooter
+  shotCooldown: 0.5
+  shotPoint: {fileID: 4759271252564195944}
+  bulletPrefab: {fileID: 3656531708075388917, guid: 454f5488d74b1d4f5afacf1db49c7f6f, type: 3}
+  projectileDamageOverride: 1

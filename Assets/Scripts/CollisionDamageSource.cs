@@ -10,7 +10,7 @@ public class CollisionDamageSource : MonoBehaviour
     public virtual float Damage(Health health)
     {
         if (!_canDamage) return 0.0f;
-        health.DealDamageMaxHp(damage);
+        health.DealDamage(damage);
         if (cooldownOnHit > 0.0f) StartCoroutine(DamageCooldown());
         return damage;
     }

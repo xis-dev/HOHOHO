@@ -84,7 +84,7 @@ public class PlayerCharacter : MonoBehaviour
 
     private void OnHealthChanged(float current, float max)
     {
-        if (presentCounter) presentCounter.text = ((int)max).ToString();
+        if (presentCounter) presentCounter.text = ((int)current).ToString();
     }
 
     private void HandlePickup(Pickup pickup)

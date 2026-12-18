@@ -1,44 +1,29 @@
-using System;
 using System.Collections;
 using UnityEngine;
-
 
 [RequireComponent(typeof(Collider2D))]
 public class Shooter : MonoBehaviour
 {
-    [SerializeField] private float shotCooldown = 0.5f;
+    [SerializeField, Min(0f)] private float shotCooldown = 0.5f;
     [SerializeField] private Transform shotPoint;
     [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private float projectileDamageOverride = -1f;
 
     private bool _canShoot = true;
-    private bool _shotCounter;
     private Quaternion _initialShotPointRotation;
+    private Vector3 _initialShotPointPosition;
 
     private void Awake()
     {
-        if (shotPoint) _initialShotPointRotation = shotPoint.localRotation;
-    }
-
-    private void Start()
-    {
-        
-        StartCoroutine(ShotCooldown());
+        if (!shotPoint) return;
+        _initialShotPointRotation = shotPoint.localRotation;
+        _initialShotPointPosition = shotPoint.localPosition;
     }
 
     private IEnumerator ShotCooldown()
     {
-        while (true) 
-        {
-            if (_canShoot)
-            {
-                yield return null;
-                continue;
-            }
-            
-            yield return new WaitForSeconds(shotCooldown);
-            _canShoot = true;
-            Debug.Log("Shot cooldown over.");
-        }
+        yield return new WaitForSeconds(shotCooldown);
+        _canShoot = true;
     }
 
     public void SetFacingDirection(bool facingLeft)
@@ -48,21 +33,79 @@ public class Shooter : MonoBehaviour
         Vector3 eulerAngles = _initialShotPointRotation.eulerAngles;
         if (facingLeft) eulerAngles.z = 180f - eulerAngles.z;
         shotPoint.localRotation = Quaternion.Euler(eulerAngles);
+
+        Vector3 localPosition = _initialShotPointPosition;
+        localPosition.x = Mathf.Abs(localPosition.x) * (facingLeft ? -1f : 1f);
+        shotPoint.localPosition = localPosition;
+    }
+
+    public void ShootAt(Vector2 targetPosition)
+    {
+        if (!shotPoint)
+        {
+            Debug.LogError("[Shooter] Shot point is not assigned.", this);
+            return;
+        }
+
+        Vector2 direction = targetPosition - (Vector2)shotPoint.position;
+        if (direction.sqrMagnitude <= 0.0001f) return;
+
+        SetFacingDirection(direction.x < 0f);
+        direction = targetPosition - (Vector2)shotPoint.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        shotPoint.rotation = Quaternion.Euler(0f, 0f, angle);
+        Shoot(projectileDamageOverride);
     }
 
     public void Shoot()
     {
-        var obj = Instantiate(bulletPrefab, shotPoint.position, shotPoint.rotation);
-        var cols = GetComponentsInChildren<Collider2D>();
-        foreach (var col in cols)
+        Shoot(projectileDamageOverride);
+    }
+
+    private void Shoot(float damageOverride)
+    {
+        if (!_canShoot) return;
+        if (!shotPoint)
         {
-            Physics2D.IgnoreCollision(obj.GetComponent<Collider2D>(), col);
+            Debug.LogError("[Shooter] Shot point is not assigned.", this);
+            return;
         }
 
-        if (obj)
+        if (!bulletPrefab)
         {
-            _canShoot = false;
+            Debug.LogError("[Shooter] Projectile prefab is not assigned.", this);
+            return;
         }
+
+        GameObject projectile = Instantiate(bulletPrefab, shotPoint.position, shotPoint.rotation);
+        Collider2D projectileCollider = projectile.GetComponent<Collider2D>();
+        if (!projectileCollider)
+        {
+            Debug.LogError("[Shooter] Projectile prefab has no Collider2D.", projectile);
+            Destroy(projectile);
+            return;
+        }
+
+        if (damageOverride >= 0f)
+        {
+            Projectile projectileComponent = projectile.GetComponent<Projectile>();
+            if (!projectileComponent)
+            {
+                Debug.LogError("[Shooter] Projectile prefab has no Projectile component.", projectile);
+                Destroy(projectile);
+                return;
+            }
+
+            projectileComponent.SetDamage(damageOverride);
+        }
+
+        foreach (Collider2D ownCollider in GetComponentsInChildren<Collider2D>())
+        {
+            Physics2D.IgnoreCollision(projectileCollider, ownCollider);
+        }
+
+        _canShoot = false;
+        StartCoroutine(ShotCooldown());
     }
 
     private void OnDestroy()

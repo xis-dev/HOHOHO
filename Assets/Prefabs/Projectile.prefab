@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2198374339609690776}
   - component: {fileID: 1376239209128935631}
   - component: {fileID: -4080542683243413101}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 10
   damage: 15
-  lifetime: 0
+  lifetime: 1.5
 --- !u!50 &-4080542683243413101
 Rigidbody2D:
   serializedVersion: 5

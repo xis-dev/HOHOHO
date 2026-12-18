@@ -1,7 +1,10 @@
 using System.Collections;
+using System.Linq;
 using Unity.Cinemachine;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [AutoStaticsCleanup]
@@ -13,17 +16,28 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerSpawnPoint startingSpawnPoint;
     [SerializeField, Min(0f)] private float fadeDuration = 0.35f;
     [SerializeField, Min(0f)] private float minimumBlackDuration = 0.5f;
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private GameObject pauseMenuRoot;
+    [SerializeField] private GameObject gameOverMenuRoot;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button pauseRestartButton;
+    [SerializeField] private Button pauseMainMenuButton;
+    [SerializeField] private Button gameOverRestartButton;
+    [SerializeField] private Button gameOverMainMenuButton;
 
     private PlayerCharacter _player;
     private Health _playerHealth;
     private PlayableArea _activeArea;
-    private Image _fadeImage;
+    [SerializeField] private Image _fadeImage;
     private Coroutine _transitionRoutine;
     private CinemachineConfiner2D _confiner;
     private bool _isTransitioning;
-    private bool _deathRestartPending;
+    private bool _gameOverPending;
+    private bool _isPaused;
+    private bool _isGameOver;
 
     public PlayableArea ActiveArea => _activeArea;
+    public PlayerCharacter Player => _player;
 
     private void Awake()
     {
@@ -38,7 +52,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        CreateTransitionOverlay();
+        InitializeMenuButtons();
     }
 
     private void Start()
@@ -86,10 +100,20 @@ public class GameManager : MonoBehaviour
         UpdateCameraConfiner();
     }
 
+    private void Update()
+    {
+        if (_isGameOver || _isTransitioning || Keyboard.current == null) return;
+        if (Keyboard.current.escapeKey.wasPressedThisFrame) SetPaused(!_isPaused);
+    }
+
     private void OnDestroy()
     {
         if (_playerHealth) _playerHealth.OnDeath -= HandlePlayerDeath;
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+        {
+            Time.timeScale = 1f;
+            Instance = null;
+        }
     }
 
     public bool TryTravelToDoor(Door destinationDoor)
@@ -112,22 +136,24 @@ public class GameManager : MonoBehaviour
 
     private void HandlePlayerDeath()
     {
-        Debug.LogWarning("[GameManager] Game Over. Restarting at the starting area.", this);
+        Debug.LogWarning("[GameManager] Game Over.", this);
         if (_isTransitioning)
         {
-            _deathRestartPending = true;
+            _gameOverPending = true;
             return;
         }
 
-        _transitionRoutine = StartCoroutine(RestartAtStart());
+        ShowGameOver();
     }
 
-    private IEnumerator RestartAtStart()
+    private void ShowGameOver()
     {
-        yield return TransitionTo(
-            startingSpawnPoint.transform,
-            startingSpawnPoint.GetComponentInParent<PlayableArea>(),
-            true);
+        _isGameOver = true;
+        _isPaused = false;
+        if (pauseMenuRoot) pauseMenuRoot.SetActive(false);
+        if (gameOverMenuRoot) gameOverMenuRoot.SetActive(true);
+        if (_player) _player.SetGameplayInputEnabled(false);
+        Time.timeScale = 0f;
     }
 
     private IEnumerator TransitionTo(Transform destination, PlayableArea destinationArea, bool restoreHealth)
@@ -154,15 +180,65 @@ public class GameManager : MonoBehaviour
         _isTransitioning = false;
         _transitionRoutine = null;
 
-        if (_deathRestartPending)
+        if (_gameOverPending)
         {
-            _deathRestartPending = false;
-            _transitionRoutine = StartCoroutine(RestartAtStart());
+            _gameOverPending = false;
+            ShowGameOver();
             return;
         }
-        
 
         _player.SetGameplayInputEnabled(true);
+    }
+
+    private void SetPaused(bool isPaused)
+    {
+        if (_isGameOver || _isTransitioning) return;
+
+        _isPaused = isPaused;
+        if (pauseMenuRoot) pauseMenuRoot.SetActive(isPaused);
+        Time.timeScale = isPaused ? 0f : 1f;
+        if (_player) _player.SetGameplayInputEnabled(!isPaused);
+    }
+
+    private void ResumeGame()
+    {
+        SetPaused(false);
+    }
+
+    private void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    private void InitializeMenuButtons()
+    {
+        if (pauseMenuRoot) pauseMenuRoot.SetActive(false);
+        else Debug.LogError("[GameManager] Pause menu root is not assigned.", this);
+
+        if (gameOverMenuRoot) gameOverMenuRoot.SetActive(false);
+        else Debug.LogError("[GameManager] Game over menu root is not assigned.", this);
+
+        if (resumeButton) resumeButton.onClick.AddListener(ResumeGame);
+        else Debug.LogError("[GameManager] Resume button is not assigned.", this);
+
+        if (pauseRestartButton) pauseRestartButton.onClick.AddListener(RestartLevel);
+        else Debug.LogError("[GameManager] Pause restart button is not assigned.", this);
+
+        if (pauseMainMenuButton) pauseMainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        else Debug.LogError("[GameManager] Pause main menu button is not assigned.", this);
+
+        if (gameOverRestartButton) gameOverRestartButton.onClick.AddListener(RestartLevel);
+        else Debug.LogError("[GameManager] Game over restart button is not assigned.", this);
+
+        if (gameOverMainMenuButton) gameOverMainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        else Debug.LogError("[GameManager] Game over main menu button is not assigned.", this);
     }
 
     private IEnumerator FadeTo(float targetAlpha)
@@ -194,35 +270,10 @@ public class GameManager : MonoBehaviour
         _fadeImage.color = color;
     }
 
-    private void CreateTransitionOverlay()
-    {
-        GameObject canvasObject = new GameObject("ScreenTransition");
-        canvasObject.transform.SetParent(transform, false);
-        Canvas canvas = canvasObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = short.MaxValue;
-
-        GameObject imageObject = new GameObject("Fade");
-        imageObject.transform.SetParent(canvasObject.transform, false);
-        RectTransform rectTransform = imageObject.AddComponent<RectTransform>();
-        rectTransform.anchorMin = Vector2.zero;
-        rectTransform.anchorMax = Vector2.one;
-        rectTransform.offsetMin = Vector2.zero;
-        rectTransform.offsetMax = Vector2.zero;
-        _fadeImage = imageObject.AddComponent<Image>();
-        _fadeImage.color = new Color(0f, 0f, 0f, 0f);
-        _fadeImage.raycastTarget = false;
-    }
-
     private PlayableArea FindAreaAt(Vector3 position)
     {
-        PlayableArea[] areas = FindObjectsByType<PlayableArea>(FindObjectsSortMode.None);
-        foreach (PlayableArea area in areas)
-        {
-            if (area.Contains(position)) return area;
-        }
-
-        return null;
+        PlayableArea[] areas = FindObjectsByType<PlayableArea>();
+        return areas.FirstOrDefault(area => area.Contains(position));
     }
 
     private void UpdateCameraConfiner()
