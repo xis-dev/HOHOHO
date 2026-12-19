@@ -14,7 +14,6 @@ public class PresentBurst : MonoBehaviour
     // Only works if spawn pickable is false
     [SerializeField, Min(0f)] private float despawnAfter = 0f;
 
-    private float _destroyTimerPadding = 0.5f;
 
     public void Spawn()
     {
@@ -40,7 +39,7 @@ public class PresentBurst : MonoBehaviour
             GameObject obj = Instantiate(presentPrefab, origin, Quaternion.identity);
             if (obj.TryGetComponent(out Rigidbody2D rb))
             {
-                rb.simulated = false;
+                rb.bodyType = RigidbodyType2D.Kinematic;
                 rb.linearVelocity = dir * Random.Range(speedRange.x, speedRange.y);
                 rb.angularVelocity = Random.Range(-maxSpin, maxSpin);
             }
@@ -50,37 +49,7 @@ public class PresentBurst : MonoBehaviour
                 pickup.Pickable = spawnPickable;
             }
 
-            if (despawnAfter > 0.0f && !spawnPickable)
-            {
-                Destroy(obj, despawnAfter + _destroyTimerPadding); 
-                StartCoroutine(FadeAndDestroy(obj, despawnAfter));
-            }
         }
     }
 
-    private IEnumerator FadeAndDestroy(GameObject obj, float lifetime)
-    {
-        
-        
-        float fade = Mathf.Min(0.3f, lifetime);
-        yield return new WaitForSeconds(lifetime - fade);
-        if (!obj) yield break;
-
-        SpriteRenderer[] sprites = obj.GetComponentsInChildren<SpriteRenderer>();
-        for (float t = 0f; t < fade; t += Time.deltaTime)
-        {
-            if (!obj) yield break;
-            float alpha = 1f - t / fade;
-            foreach (SpriteRenderer s in sprites)
-            {
-                if (!s) continue;
-                Color c = s.color;
-                c.a = alpha;
-                s.color = c;
-            }
-            yield return null;
-        }
-
-        if (obj) Destroy(obj);
-    }
 }

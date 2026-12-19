@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5393449397932783003}
   - component: {fileID: -3508741942277910755}
   - component: {fileID: -7773586855241018931}
+  - component: {fileID: 7442303770081379547}
   m_Layer: 9
   m_Name: Player Character
   m_TagString: Player
@@ -91,7 +92,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0, g: 1, b: 0.0005547404, a: 1}
@@ -128,12 +129,15 @@ MonoBehaviour:
     m_Bits: 64
   impulseSource: {fileID: -3508741942277910755}
   damageShakeForce: 0.5
-  damageBurst: {fileID: 0}
   aimAssistTargetLayers:
     serializedVersion: 2
     m_Bits: 1024
   aimAssistAngle: 45
   aimAssistRange: 10
+  destroyTimer: 2
+  presentPrefab: {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
+  firstPresentDistance: 0.7
+  stackPresentDistance: 0.6
 --- !u!61 &3535619846853205491
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -234,11 +238,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shooter
   shotCooldown: 0.5
   shotPoint: {fileID: 1963309522826745361}
-  bulletPrefab: {fileID: 3656531708075388917, guid: 454f5488d74b1d4f5afacf1db49c7f6f, type: 3}
+  bulletPrefab: {fileID: 3656531708075388917, guid: 85addd59a75063d83ac7ffa36ce28ccc, type: 3}
   projectileTargetLayers:
     serializedVersion: 2
-    m_Bits: 1280
-  projectileDamageOverride: -1
+    m_Bits: 33024
+  projectileDamageOverride: 1
 --- !u!114 &5393449397932783003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329,6 +333,28 @@ MonoBehaviour:
   spreadAngle: 50
   maxSpin: 360
   despawnAfter: 2
+--- !u!95 &7442303770081379547
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868025532896200739}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4867451accd8bf2fabe08cf43f972d76, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1968886623986283322
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,3 +25,9 @@
 - [x] Main-Menu
 - [x] Pause Menu
 - [x] Health/Presents
+
+## Jam checklist
+- [ ] Reindeer attack: dashing
+- [ ] Animations baseline: player has anim states, same for enemies and such
+- [ ] Game win
+- [ ] Explain door stuff

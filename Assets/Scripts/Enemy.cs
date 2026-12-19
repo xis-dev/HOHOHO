@@ -17,9 +17,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private bool onlySeeFront = true;   // ignore the player if they're behind the patrol direction
 
     [Header("Shooting")]
-    [SerializeField, Min(0.1f)] private float minShootInterval = 1.6f;  // each cooldown is random in [min, max]
-    [SerializeField, Min(0.1f)] private float maxShootInterval = 2.6f;
-    [SerializeField, Min(0f)] private float windupDuration = 0.45f;     // frozen + flashing before the shot
+    [SerializeField, Min(0.1f)] private float minAttackInterval = 1.6f;  
+    [SerializeField, Min(0.1f)] private float maxAttackInterval = 2.6f;
+    [SerializeField, Min(0f)] private float windupDuration = 0.45f;     
     [SerializeField] private Color windupColor = Color.white;
 
     private Health _health;
@@ -59,11 +59,12 @@ public class Enemy : MonoBehaviour
         {
             Debug.LogError("[Enemy] Ground layer is not assigned.", this);
         }
+        
     }
 
     private void OnValidate()
     {
-        maxShootInterval = Mathf.Max(maxShootInterval, minShootInterval);
+        maxAttackInterval = Mathf.Max(maxAttackInterval, minAttackInterval);
     }
 
     private void OnDisable()
@@ -73,7 +74,7 @@ public class Enemy : MonoBehaviour
 
     private float RandomCooldown()
     {
-        return Random.Range(minShootInterval, maxShootInterval);
+        return Random.Range(minAttackInterval, maxAttackInterval);
     }
 
     // True only while the player is in this enemy's area and not mid fade/teleport.
@@ -89,7 +90,7 @@ public class Enemy : MonoBehaviour
         bool canAct = CanAct();
 
         // Every time we become active (game start, entering the area, end of a door fade),
-        // restart the cooldown with a fresh random value so nobody fires on arrival.
+        // restart the cooldown with a fresh random value so nobody attacks on arrival.
         if (canAct && !_wasActing) _nextShotTime = Time.time + RandomCooldown();
         if (!canAct && _wasActing) CancelWindup();
         _wasActing = canAct;

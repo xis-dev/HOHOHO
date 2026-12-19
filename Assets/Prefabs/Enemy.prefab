@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1325228000979201699}
   - component: {fileID: 3349272716078387475}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -286,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23db3c9247e69d9bfafb284944f94922, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  startHealth: 100
+  startHealth: 3
 --- !u!114 &8805809828711010477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,6 +431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PresentBurst
   presentPrefab: {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
+  spawnPickable: 1
   count: 1
   maxPerBurst: 8
   spawnPoint: {fileID: 5459389003025847756}

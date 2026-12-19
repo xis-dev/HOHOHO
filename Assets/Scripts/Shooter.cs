@@ -58,8 +58,26 @@ public class Shooter : MonoBehaviour
         Shoot(projectileDamageOverride);
     }
 
+    public void ShootOverrideSpriteAt(Vector2 target, Sprite sprite)
+    {
+        if (sprite)
+        {
+            bulletPrefab.GetComponent<SpriteRenderer>().sprite = sprite;
+        }
+        ShootAt(target);
+    }
+
     public void Shoot()
     {
+        Shoot(projectileDamageOverride);
+    }
+
+    public void ShootOverrideSprite(Sprite sprite)
+    {
+        if (sprite)
+        {
+            bulletPrefab.GetComponent<SpriteRenderer>().sprite = sprite;
+        }
         Shoot(projectileDamageOverride);
     }
 

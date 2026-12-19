@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,6 @@ using UnityEngine.InputSystem;
 public class PlayerCharacter : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
     [SerializeField, Min(0f)] private float collisionKnockbackForce = 12.0f;
@@ -21,12 +21,14 @@ public class PlayerCharacter : MonoBehaviour
     [Header("Damage Feedback")]
     [SerializeField] private CinemachineImpulseSource impulseSource;   
     [SerializeField] private float damageShakeForce = 0.5f;
-    [SerializeField] private PresentBurst damageBurst;                 
 
     [Header("Aim Assist")]
-    [SerializeField] private LayerMask aimAssistTargetLayers;          // the enemy layer
-    [SerializeField, Range(0f, 45f)] private float aimAssistAngle = 20f; // half-angle of the cone around your facing direction
+    [SerializeField] private LayerMask aimAssistTargetLayers;       
+    [SerializeField, Range(0f, 45f)] private float aimAssistAngle = 20f; // half cone angle 
     [SerializeField, Min(0f)] private float aimAssistRange = 10f;
+
+    [Header("Present Droppings")] [SerializeField]
+    private float destroyTimer = 2.0f;
 
     private GameplayActions _gameplayActions;
 
@@ -57,6 +59,11 @@ public class PlayerCharacter : MonoBehaviour
     private const float GroundCheckDistance = 0.1f;
     private const float GroundCheckOffset = 0.05f;
     private const float GroundCheckBoxHeight = 0.05f;
+    
+    [SerializeField] private GameObject presentPrefab;
+    [SerializeField] private float firstPresentDistance = 0.7f;
+    [SerializeField] private float stackPresentDistance = 0.9f;
+    private int _stackedPresents;
 
     void Start()
     {
@@ -77,20 +84,78 @@ public class PlayerCharacter : MonoBehaviour
         _picker = GetComponentInChildren<PickupComponent>();
 
         if (!impulseSource) impulseSource = GetComponent<CinemachineImpulseSource>();
-        if (!damageBurst) damageBurst = GetComponentInChildren<PresentBurst>();
         
         _picker.OnPicked += HandlePickup;
         
         _collisionDmgDest.OnDamaged += HandleCollisionDamage;
         _collisionDmgDest.OnInvulnerabilityChanged += HandleInvulnerabilityChanged;
+        
         _health.OnDamaged += OnTakeDamage;
         _health.SetHealth(1.0f);
 
+        presentPrefab.TryGetComponent(out Pickup pickup);
+        AddStackedPresent(pickup);
+        
     }
 
     private void HandlePickup(Pickup pickup)
     {
         _health.HealMaxHp(1.0f);
+        AddStackedPresent(pickup);
+    }
+
+
+    private readonly List<Rigidbody2D> _stackedBodies = new();
+private void AddStackedPresent(Pickup pickup)
+{
+    Rigidbody2D prev = _stackedPresents > 0 ? _stackedBodies[_stackedPresents - 1] : null;
+
+    Vector2 spawnPos;
+    float spawnRot;
+    if (!prev)
+    {
+        spawnPos = transform.TransformPoint(new Vector3(0f, firstPresentDistance, 0f));
+        spawnRot = 0f;
+    }
+    else
+    {
+        Vector2 up = Quaternion.Euler(0f, 0f, prev.rotation) * Vector2.up;
+        spawnPos = prev.position + up * (stackPresentDistance * transform.lossyScale.y);
+        spawnRot = prev.rotation;
+    }
+
+    var present = Instantiate(presentPrefab, spawnPos, Quaternion.Euler(0f, 0f, spawnRot), transform);
+    present.TryGetComponent(out SpriteRenderer sr);
+    sr.sprite = pickup.sprite;
+    if (present.TryGetComponent<Pickup>(out var pr)) pr.Pickable = false;
+
+    present.TryGetComponent(out Rigidbody2D rb);
+
+    if (!prev)
+    {
+        rb.bodyType = RigidbodyType2D.Kinematic;
+    }
+    else
+    {
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        // avoids random jerk on spawn
+        rb.linearVelocity = prev.linearVelocity; 
+
+        var joint = present.AddComponent<FixedJoint2D>();
+        joint.connectedBody = prev;
+        joint.autoConfigureConnectedAnchor = true;
+        joint.dampingRatio = 1.0f;
+        joint.frequency = 8.0f;
+    }
+
+    _stackedBodies.Add(rb);
+    ++_stackedPresents;
+}
+
+    private IEnumerator Displace(GameObject present)
+    {
+        yield return new WaitForFixedUpdate();
+        
     }
 
     private void HandleCollisionDamage(float damage, Collider2D source)
@@ -118,8 +183,30 @@ public class PlayerCharacter : MonoBehaviour
         _rb.AddForce(direction * collisionKnockbackForce, ForceMode2D.Impulse);
         _knockbackTimeRemaining = collisionKnockbackDuration;
         SetFacingDirection(direction.x);
+    }
+
+    private void PopPresentOff()
+    {
+        // Pop present off the top
+        if (_stackedBodies.Count <= 0) return;
         
-        impulseSource?.GenerateImpulseWithForce(damageShakeForce);
+        var rb = _stackedBodies[_stackedPresents - 1];
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gameObject.TryGetComponent(out FixedJoint2D joint);
+
+        rb.TryGetComponent(out Collider2D col);
+        col.enabled = false;
+
+        rb.TryGetComponent(out Pickup pick);
+        pick.DestroyAfter(destroyTimer);
+
+        if (joint)
+        {
+            joint.connectedBody = null;
+            joint.enabled = false;
+        }
+        _stackedBodies.RemoveAt(_stackedPresents - 1);
+        --_stackedPresents;
     }
 
     private void HandleInvulnerabilityChanged(bool isInvulnerable)
@@ -228,30 +315,43 @@ public class PlayerCharacter : MonoBehaviour
     {
         var color = Vector3.Lerp(new Vector3(1, 0, 0), new Vector3(0, 1, 0), _health.CurrentHealth / _health.MaxHealth);
         _sr.color = new Color(color.x, color.y, color.z);
-
-        damageBurst?.Spawn(Mathf.Max(1, Mathf.RoundToInt(dmg)));
         
         impulseSource?.GenerateImpulseWithForce(damageShakeForce);
+        
+        PopPresentOff();
     }
 
     
     private void OnShootPerformed(InputAction.CallbackContext obj)
     {
         if (!_gameplayInputEnabled) return;
+        if (_health.CurrentHealth <= 1)
+        {
+            impulseSource?.GenerateImpulseWithForce(damageShakeForce);
+            return;
+        } 
 
         if (TryGetAimAssistTarget(out Vector2 target))
         {
-            _shooter.ShootAt(target);
+            _shooter.ShootOverrideSpriteAt(target,_stackedBodies[_stackedPresents - 1].GetComponent<SpriteRenderer>().sprite);
         }
         else
         {
-            // An earlier assisted shot leaves the shot point rotated; put it back before a normal shot.
+            // Reset shot point rotation
             _shooter.SetFacingDirection(_isFacingLeft);
-            _shooter.Shoot();
+            _shooter.ShootOverrideSprite(_stackedBodies[_stackedPresents - 1].GetComponent<SpriteRenderer>().sprite);
+        }
+
+        _health.SetHealth(_health.CurrentHealth - 1);
+        if (_stackedBodies.Count > 0)
+        {
+            var rb = _stackedBodies[_stackedPresents - 1];
+            _stackedBodies.RemoveAt(_stackedPresents - 1);
+            Destroy(rb.gameObject);
+            --_stackedPresents;
         }
     }
 
-    // Finds the enemy closest to the line you're facing, within a small cone, with a clear line of fire.
     private bool TryGetAimAssistTarget(out Vector2 target)
     {
         target = default;

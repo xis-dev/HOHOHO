@@ -24,7 +24,8 @@ public class Projectile : MonoBehaviour
         {
             health.DealDamage(damage);
         }
-        
+
+        GetComponent<Collider2D>().enabled = false;
         Destroy(gameObject);
     }
 
