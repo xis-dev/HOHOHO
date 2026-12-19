@@ -23,7 +23,7 @@ public class MainMenuController : MonoBehaviour
     {
         
         mainPrompt?.SetActive(true);
-        startGameButton?.onClick.AddListener(ShowTutorialPrompt);
+        startGameButton?.onClick.AddListener(StartWithoutTutorial);
         quitButton?.onClick.AddListener(QuitGame);
         
         

@@ -26,7 +26,7 @@ public class Door : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        PlayerCharacter player = other.GetComponentInParent<PlayerCharacter>();
+        PlayerCharacter player = other.GetComponent<PlayerCharacter>();
         if (!player || !_playersInRange.Add(player)) return;
 
         player.RegisterNearbyDoor(this);
@@ -35,7 +35,7 @@ public class Door : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        PlayerCharacter player = other.GetComponentInParent<PlayerCharacter>();
+        PlayerCharacter player = other.GetComponent<PlayerCharacter>();
         if (!player || !_playersInRange.Remove(player)) return;
 
         player.UnregisterNearbyDoor(this);

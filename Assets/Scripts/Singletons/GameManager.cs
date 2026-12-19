@@ -20,13 +20,20 @@ public partial class GameManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private GameObject pauseMenuRoot;
     [SerializeField] private GameObject gameOverMenuRoot;
+
+    [SerializeField] private GameObject gameWinMenuRoot;
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMainMenuButton;
     [SerializeField] private Button gameOverRestartButton;
     [SerializeField] private Button gameOverMainMenuButton;
-    [SerializeField] private TMP_Text playerHealthText;
     [SerializeField] private Text gameOverMessageText;
+
+    [SerializeField] private Button gameWinRestartButton;
+    [SerializeField] private Button gameWinMainMenuButton;
+    [SerializeField] private Text gameWinMessageText;
+
+    [SerializeField] private TMP_Text playerHealthText;
 
     private PlayerCharacter _player;
     private Health _playerHealth;
@@ -36,6 +43,7 @@ public partial class GameManager : MonoBehaviour
     private CinemachineConfiner2D _confiner;
     private bool _isTransitioning;
     private bool _gameOverPending;
+    private bool _winPending;
     private bool _isPaused;
     private bool _isGameOver;
 
@@ -153,6 +161,8 @@ public partial class GameManager : MonoBehaviour
 
     private void HandlePlayerDeath()
     {
+        if (_isGameOver) return;
+
         Debug.LogWarning("[GameManager] Game Over.", this);
         if (_isTransitioning)
         {
@@ -182,6 +192,35 @@ public partial class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    // Call this from a goal trigger, boss death, etc.
+    public void WinGame()
+    {
+        if (_isGameOver || _winPending || !_player) return;
+
+        // Don't interrupt a fade/teleport; finish it first (same as game over).
+        if (_isTransitioning)
+        {
+            _winPending = true;
+            return;
+        }
+
+        ShowWin();
+    }
+
+    private void ShowWin()
+    {
+        _isGameOver = true;   // "run ended": stops Update logic and blocks pausing
+        _isPaused = false;
+        if (gameWinMessageText && _playerHealth)
+        {
+            gameWinMessageText.text = $"Presents stolen: {(int)_playerHealth.MaxHealth}";
+        }
+        if (pauseMenuRoot) pauseMenuRoot.SetActive(false);
+        if (gameWinMenuRoot) gameWinMenuRoot.SetActive(true);
+        if (_player) _player.SetGameplayInputEnabled(false);
+        Time.timeScale = 0f;
+    }
+
     private IEnumerator TransitionTo(Transform destination, PlayableArea destinationArea, bool restoreHealth)
     {
         _isTransitioning = true;
@@ -206,10 +245,19 @@ public partial class GameManager : MonoBehaviour
         _isTransitioning = false;
         _transitionRoutine = null;
 
+        // Game over takes priority over a win that landed in the same transition.
         if (_gameOverPending)
         {
             _gameOverPending = false;
+            _winPending = false;
             ShowGameOver();
+            return;
+        }
+
+        if (_winPending)
+        {
+            _winPending = false;
+            ShowWin();
             return;
         }
 
@@ -251,6 +299,9 @@ public partial class GameManager : MonoBehaviour
         if (gameOverMenuRoot) gameOverMenuRoot.SetActive(false);
         else Debug.LogError("[GameManager] Game over menu root is not assigned.", this);
 
+        if (gameWinMenuRoot) gameWinMenuRoot.SetActive(false);
+        else Debug.LogError("[GameManager] Game win menu root is not assigned.", this);
+
         if (resumeButton) resumeButton.onClick.AddListener(ResumeGame);
         else Debug.LogError("[GameManager] Resume button is not assigned.", this);
 
@@ -266,8 +317,15 @@ public partial class GameManager : MonoBehaviour
         if (gameOverMainMenuButton) gameOverMainMenuButton.onClick.AddListener(ReturnToMainMenu);
         else Debug.LogError("[GameManager] Game over main menu button is not assigned.", this);
 
+        if (gameWinRestartButton) gameWinRestartButton.onClick.AddListener(RestartLevel);
+        else Debug.LogError("[GameManager] Game win restart button is not assigned.", this);
+
+        if (gameWinMainMenuButton) gameWinMainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        else Debug.LogError("[GameManager] Game win main menu button is not assigned.", this);
+
         if (!playerHealthText) Debug.LogError("[GameManager] Player health text is not assigned.", this);
         if (!gameOverMessageText) Debug.LogError("[GameManager] Game over message text is not assigned.", this);
+        if (!gameWinMessageText) Debug.LogError("[GameManager] Game win message text is not assigned.", this);
     }
 
     private IEnumerator FadeTo(float targetAlpha)

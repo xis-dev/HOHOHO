@@ -34,6 +34,7 @@ public class PlayerCharacter : MonoBehaviour
 
     private Rigidbody2D _rb;
     private SpriteRenderer _sr;
+    private Animator _animator;
     private Health _health;
     private Shooter _shooter;
     private CollisionDamageDest _collisionDmgDest;
@@ -53,12 +54,20 @@ public class PlayerCharacter : MonoBehaviour
     private bool[] _initialSpriteEnabled;
     private bool _isFacingLeft;
     private bool _gameplayInputEnabled = true;
+    private bool _hasWalkingParameter;
+    private bool _hasJumpingParameter;
+    private bool _hasShotParameter;
+    private bool _hasOnGroundParameter;
     private readonly HashSet<Door> _nearbyDoors = new HashSet<Door>();
     private readonly Collider2D[] _aimAssistHits = new Collider2D[16];
 
     private const float GroundCheckDistance = 0.1f;
     private const float GroundCheckOffset = 0.05f;
     private const float GroundCheckBoxHeight = 0.05f;
+    private static readonly int IsWalking = Animator.StringToHash("isWalking");
+    private static readonly int IsJumping = Animator.StringToHash("isJumping");
+    private static readonly int PerformShot = Animator.StringToHash("performShot");
+    private static readonly int OnGround = Animator.StringToHash("onGround");
     
     [SerializeField] private GameObject presentPrefab;
     [SerializeField] private float firstPresentDistance = 0.7f;
@@ -77,6 +86,11 @@ public class PlayerCharacter : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _groundCollider = GetComponent<Collider2D>();
         _sr = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
+        _hasWalkingParameter = HasAnimatorParameter(IsWalking, AnimatorControllerParameterType.Bool);
+        _hasJumpingParameter = HasAnimatorParameter(IsJumping, AnimatorControllerParameterType.Bool);
+        _hasShotParameter = HasAnimatorParameter(PerformShot, AnimatorControllerParameterType.Trigger);
+        _hasOnGroundParameter = HasAnimatorParameter(OnGround, AnimatorControllerParameterType.Bool);
         CacheFacingObjects();
         _health = GetComponent<Health>();
         _shooter = GetComponent<Shooter>();
@@ -96,6 +110,27 @@ public class PlayerCharacter : MonoBehaviour
         presentPrefab.TryGetComponent(out Pickup pickup);
         AddStackedPresent(pickup);
         
+    }
+
+    private bool HasAnimatorParameter(int parameterHash, AnimatorControllerParameterType parameterType)
+    {
+        if (!_animator) return false;
+
+        foreach (var parameter in _animator.parameters)
+        {
+            if (parameter.nameHash == parameterHash && parameter.type == parameterType) return true;
+        }
+
+        return false;
+    }
+
+    private void UpdateAnimator()
+    {
+        if (!_animator) return;
+
+        if (_hasWalkingParameter) _animator.SetBool(IsWalking, _rb && Mathf.Abs(_rb.linearVelocityX) > 0.01f);
+        if (_hasJumpingParameter) _animator.SetBool(IsJumping, !_isGrounded);
+        if (_hasOnGroundParameter) _animator.SetBool(OnGround, _isGrounded);
     }
 
     private void HandlePickup(Pickup pickup)
@@ -313,11 +348,7 @@ private void AddStackedPresent(Pickup pickup)
 
     void OnTakeDamage(float dmg)
     {
-        var color = Vector3.Lerp(new Vector3(1, 0, 0), new Vector3(0, 1, 0), _health.CurrentHealth / _health.MaxHealth);
-        _sr.color = new Color(color.x, color.y, color.z);
-        
         impulseSource?.GenerateImpulseWithForce(damageShakeForce);
-        
         PopPresentOff();
     }
 
@@ -341,6 +372,8 @@ private void AddStackedPresent(Pickup pickup)
             _shooter.SetFacingDirection(_isFacingLeft);
             _shooter.ShootOverrideSprite(_stackedBodies[_stackedPresents - 1].GetComponent<SpriteRenderer>().sprite);
         }
+
+        if (_animator && _hasShotParameter) _animator.SetTrigger(PerformShot);
 
         _health.SetHealth(_health.CurrentHealth - 1);
         if (_stackedBodies.Count > 0)
@@ -486,7 +519,12 @@ private void AddStackedPresent(Pickup pickup)
 
     private void FixedUpdate()
     {
-        if (!_gameplayInputEnabled) return;
+        if (!_gameplayInputEnabled)
+        {
+            _isGrounded = CheckGrounded();
+            UpdateAnimator();
+            return;
+        }
 
         if (_knockbackTimeRemaining > 0f)
         {
@@ -519,6 +557,7 @@ private void AddStackedPresent(Pickup pickup)
             else
             {
                 _jumpRequested = false;
+                UpdateAnimator();
                 return;
             }
 
@@ -527,6 +566,7 @@ private void AddStackedPresent(Pickup pickup)
             _jumpRequested = false;
         }
 
+        UpdateAnimator();
     }
 
 }

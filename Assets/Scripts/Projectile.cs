@@ -9,7 +9,6 @@ public class Projectile : MonoBehaviour
     private LayerMask _targetLayers;
 
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GetComponent<Rigidbody2D>().linearVelocity = transform.right * speed;

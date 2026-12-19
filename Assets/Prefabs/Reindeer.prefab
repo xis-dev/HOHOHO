@@ -182,14 +182,14 @@ GameObject:
   - component: {fileID: 5459389003025847756}
   - component: {fileID: 2380519160852045300}
   - component: {fileID: 2713251121739738888}
-  - component: {fileID: 8805809828711010477}
   - component: {fileID: 5905148856239258304}
   - component: {fileID: 5742214910901285034}
   - component: {fileID: 8020971041344343416}
   - component: {fileID: 2887215887818056922}
-  - component: {fileID: 4929735955482628480}
+  - component: {fileID: 8488962810936879413}
+  - component: {fileID: -7599822724608163944}
   m_Layer: 10
-  m_Name: Enemy
+  m_Name: Reindeer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -286,32 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23db3c9247e69d9bfafb284944f94922, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  startHealth: 3
---- !u!114 &8805809828711010477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4238589503033300866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2dff58341ee74b909cc2c25268ffbdd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  moveSpeed: 1.5
-  lookAheadPos: {fileID: 8446032217038438580}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  lookAheadDistance: 0.65
-  groundCheckDistance: 1.25
-  sightRange: 8
-  onlySeeFront: 1
-  minShootInterval: 1.6
-  maxShootInterval: 2.6
-  windupDuration: 0.45
-  windupColor: {r: 1, g: 1, b: 1, a: 1}
+  startHealth: 1
 --- !u!61 &5905148856239258304
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -418,7 +393,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   projectileDamageOverride: 1
---- !u!114 &4929735955482628480
+--- !u!114 &8488962810936879413
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -427,15 +402,55 @@ MonoBehaviour:
   m_GameObject: {fileID: 4238589503033300866}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14b91e59e98b4270a8daf17fa2381706, type: 3}
+  m_Script: {fileID: 11500000, guid: 6b91bd0f5b724b0c93aa3cd4d8f84550, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PresentBurst
-  presentPrefab: {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
-  spawnPickable: 1
-  count: 1
-  maxPerBurst: 8
-  spawnPoint: {fileID: 5459389003025847756}
-  speedRange: {x: 3, y: 6}
-  spreadAngle: 50
-  maxSpin: 360
-  despawnAfter: 0
+  m_EditorClassIdentifier: Assembly-CSharp::Reindeer
+  moveSpeed: 1.5
+  startFacingLeft: 0
+  turnAtLedges: 1
+  turnAtWalls: 1
+  lookAheadPos: {fileID: 8446032217038438580}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  lookAheadDistance: 0.65
+  groundCheckDistance: 1.25
+  sightRange: 8
+  onlySeeFront: 1
+  numPresentsToSpawn: 1
+  presentPrefabs:
+  - {fileID: 8529610743186133481, guid: 81d4a297db1af07cb915db1a0c79c196, type: 3}
+  - {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
+  - {fileID: 8529610743186133481, guid: d391fc68b3478370798aaae2d9c51163, type: 3}
+  - {fileID: 8529610743186133481, guid: d9cfde11bca1ded95ba3aebb3182dfa4, type: 3}
+  spawnRadius: 1
+  chargeSpeed: 9
+  telegraphDuration: 0.5
+  maxChargeDuration: 1.2
+  recoverDuration: 0.9
+  ramCooldown: 1.5
+  chargeOffLedges: 0
+  telegraphColor: {r: 1, g: 1, b: 1, a: 1}
+  maxHeightDifference: 0.75
+--- !u!95 &-7599822724608163944
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4238589503033300866}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f69401bc7091280498c76eaa5c3cc87b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

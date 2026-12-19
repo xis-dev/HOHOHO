@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 5770179371802891056}
   - component: {fileID: 5393449397932783003}
   - component: {fileID: -3508741942277910755}
-  - component: {fileID: -7773586855241018931}
   - component: {fileID: 7442303770081379547}
   m_Layer: 9
   m_Name: Player Character
@@ -312,27 +311,6 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
---- !u!114 &-7773586855241018931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1868025532896200739}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14b91e59e98b4270a8daf17fa2381706, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PresentBurst
-  presentPrefab: {fileID: 8529610743186133481, guid: 3ee9b713b64e7e3559990d9c782566e6, type: 3}
-  spawnPickable: 0
-  count: 1
-  maxPerBurst: 8
-  spawnPoint: {fileID: 0}
-  speedRange: {x: 3, y: 6}
-  spreadAngle: 50
-  maxSpin: 360
-  despawnAfter: 2
 --- !u!95 &7442303770081379547
 Animator:
   serializedVersion: 7
