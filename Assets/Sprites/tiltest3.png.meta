@@ -1,0 +1,744 @@
+fileFormatVersion: 2
+guid: 5e1e9de33842aec40bda309dee2294eb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3235617245381070535
+    second: tiltest3_0
+  - first:
+      213: 587741683112844666
+    second: tiltest3_1
+  - first:
+      213: -4901920523228447920
+    second: tiltest3_2
+  - first:
+      213: -4402859086137780839
+    second: tiltest3_3
+  - first:
+      213: 959704216575624520
+    second: tiltest3_4
+  - first:
+      213: 6698120018728731142
+    second: tiltest3_5
+  - first:
+      213: 5775055831126554892
+    second: tiltest3_6
+  - first:
+      213: -7055608533401967553
+    second: tiltest3_7
+  - first:
+      213: 540814780814077805
+    second: tiltest3_8
+  - first:
+      213: 42471465305029021
+    second: tiltest3_9
+  - first:
+      213: -4009074843407968902
+    second: tiltest3_10
+  - first:
+      213: 3144374037740393445
+    second: tiltest3_11
+  - first:
+      213: 8436738556124991292
+    second: tiltest3_12
+  - first:
+      213: -5067737452592670799
+    second: tiltest3_13
+  - first:
+      213: -1957639333374881349
+    second: tiltest3_14
+  - first:
+      213: -1513784261263993771
+    second: tiltest3_15
+  - first:
+      213: -8411590367822778843
+    second: tiltest3_16
+  - first:
+      213: -6972860052213066847
+    second: tiltest3_17
+  - first:
+      213: 3606760048944572670
+    second: tiltest3_18
+  - first:
+      213: 554776135234001051
+    second: tiltest3_19
+  - first:
+      213: 7895098348536339666
+    second: tiltest3_20
+  - first:
+      213: 4849706025843219737
+    second: tiltest3_21
+  - first:
+      213: -4610331819779146607
+    second: tiltest3_22
+  - first:
+      213: 4421774882022987494
+    second: tiltest3_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tiltest3_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 867
+        width: 140
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce011cddb837ec20800000000000000
+      internalID: 3235617245381070535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 872
+        width: 120
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d91a162f3182800800000000000000
+      internalID: 587741683112844666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_2
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 825
+        width: 146
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b75cf6141e8fbb0800000000000000
+      internalID: -4901920523228447920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_3
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 839
+        width: 152
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99518ae0df6e5e2c0800000000000000
+      internalID: -4402859086137780839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_4
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 855
+        width: 128
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8454f6676ed815d00800000000000000
+      internalID: 959704216575624520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_5
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 670
+        width: 123
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602424b3ba084fc50800000000000000
+      internalID: 6698120018728731142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_6
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 683
+        width: 133
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09b85c4eae152050800000000000000
+      internalID: 5775055831126554892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_7
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 660
+        width: 95
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f346c5ccb61751e90800000000000000
+      internalID: -7055608533401967553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_8
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 683
+        width: 152
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f24b38d2c518700800000000000000
+      internalID: 540814780814077805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_9
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 678
+        width: 108
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99b89a9293e69000800000000000000
+      internalID: 42471465305029021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_10
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 541
+        width: 95
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7596b0cba7ec58c0800000000000000
+      internalID: -4009074843407968902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_11
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 541
+        width: 95
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e31a78178f03ab20800000000000000
+      internalID: 3144374037740393445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_12
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 540
+        width: 95
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f0cac5401551570800000000000000
+      internalID: 8436738556124991292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_13
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 418
+        width: 35
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7554b03a7cba9b0800000000000000
+      internalID: -5067737452592670799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_14
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 419
+        width: 35
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb19bd7f56115d4e0800000000000000
+      internalID: -1957639333374881349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_15
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 416
+        width: 108
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55458c81c35fdfae0800000000000000
+      internalID: -1513784261263993771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_16
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 185
+        width: 239
+        height: 343
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e63d18027044b80800000000000000
+      internalID: -8411590367822778843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_17
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 49
+        width: 192
+        height: 444
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3145fe9bc6b3f90800000000000000
+      internalID: -6972860052213066847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_18
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 415
+        width: 109
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef86963b729cd0230800000000000000
+      internalID: 3606760048944572670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_19
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 71
+        width: 239
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b989c76a4f5f2b700800000000000000
+      internalID: 554776135234001051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_20
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 279
+        width: 52
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc18433e16019d60800000000000000
+      internalID: 7895098348536339666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_21
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 279
+        width: 37
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91dd4778fed9d4340800000000000000
+      internalID: 4849706025843219737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_22
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 274
+        width: 42
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c3261f2afc400c0800000000000000
+      internalID: -4610331819779146607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiltest3_23
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 285
+        width: 28
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e699bfd3dc4d5d30800000000000000
+      internalID: 4421774882022987494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd3d4b1932bf2e04dac999500a2b55b1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tiltest3_0: 3235617245381070535
+      tiltest3_1: 587741683112844666
+      tiltest3_10: -4009074843407968902
+      tiltest3_11: 3144374037740393445
+      tiltest3_12: 8436738556124991292
+      tiltest3_13: -5067737452592670799
+      tiltest3_14: -1957639333374881349
+      tiltest3_15: -1513784261263993771
+      tiltest3_16: -8411590367822778843
+      tiltest3_17: -6972860052213066847
+      tiltest3_18: 3606760048944572670
+      tiltest3_19: 554776135234001051
+      tiltest3_2: -4901920523228447920
+      tiltest3_20: 7895098348536339666
+      tiltest3_21: 4849706025843219737
+      tiltest3_22: -4610331819779146607
+      tiltest3_23: 4421774882022987494
+      tiltest3_3: -4402859086137780839
+      tiltest3_4: 959704216575624520
+      tiltest3_5: 6698120018728731142
+      tiltest3_6: 5775055831126554892
+      tiltest3_7: -7055608533401967553
+      tiltest3_8: 540814780814077805
+      tiltest3_9: 42471465305029021
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
