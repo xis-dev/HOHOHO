@@ -217,7 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bfa7772a11b4781ac52a96866a4314e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameplaySceneName: MainGame
+  gameplaySceneName: ActualMain
   tutorialSceneName: TutorialGame
   mainPrompt: {fileID: 54753393}
   startGameButton: {fileID: 19460298}
