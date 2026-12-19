@@ -1,0 +1,484 @@
+fileFormatVersion: 2
+guid: b6027dd684f4b074ba6ec9710d359257
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5465702571244874684
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_0
+  - first:
+      213: 2917298541857484913
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_1
+  - first:
+      213: -3991576787758844422
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_2
+  - first:
+      213: -5743963472950858184
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_3
+  - first:
+      213: 2437520016284910176
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_4
+  - first:
+      213: 2851219554209691688
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_5
+  - first:
+      213: 632434229623023200
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_6
+  - first:
+      213: -3538112498842114835
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_7
+  - first:
+      213: 1930127531126605302
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_8
+  - first:
+      213: 3525322568397804344
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_9
+  - first:
+      213: -5977642438344999619
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_10
+  - first:
+      213: 8540521883905438484
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_11
+  - first:
+      213: 339544447538021549
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_12
+  - first:
+      213: -3878518298342690892
+    second: Reindeer_Walk_Sprites_Game_Jam_no_bg_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_0
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 4633
+        width: 1022
+        height: 1318
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4449201587ce524b0800000000000000
+      internalID: -5465702571244874684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_1
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 4626
+        width: 1036
+        height: 1316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1703e2b31935c7820800000000000000
+      internalID: 2917298541857484913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_2
+      rect:
+        serializedVersion: 2
+        x: 3181
+        y: 4643
+        width: 1034
+        height: 1324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af570ff4f021b98c0800000000000000
+      internalID: -3991576787758844422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_3
+      rect:
+        serializedVersion: 2
+        x: 4702
+        y: 4638
+        width: 1020
+        height: 1335
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ee1f777a75940b0800000000000000
+      internalID: -5743963472950858184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_4
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 3153
+        width: 1037
+        height: 1320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062019f4a8fc3d120800000000000000
+      internalID: 2437520016284910176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_5
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 3149
+        width: 1039
+        height: 1312
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828f0510411919720800000000000000
+      internalID: 2851219554209691688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_6
+      rect:
+        serializedVersion: 2
+        x: 3194
+        y: 3158
+        width: 1037
+        height: 1301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0666a70c49bd6c800800000000000000
+      internalID: 632434229623023200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_7
+      rect:
+        serializedVersion: 2
+        x: 4679
+        y: 3169
+        width: 1039
+        height: 1310
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de465239d6916eec0800000000000000
+      internalID: -3538112498842114835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_8
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1689
+        width: 1023
+        height: 1314
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5c00863c039ca10800000000000000
+      internalID: 1930127531126605302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_9
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 1694
+        width: 1016
+        height: 1325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833d400b2367ce030800000000000000
+      internalID: 3525322568397804344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_10
+      rect:
+        serializedVersion: 2
+        x: 3182
+        y: 1692
+        width: 1035
+        height: 1309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d752c8fd52b0da0800000000000000
+      internalID: -5977642438344999619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_11
+      rect:
+        serializedVersion: 2
+        x: 4657
+        y: 1720
+        width: 1036
+        height: 1297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41332ae5767068670800000000000000
+      internalID: 8540521883905438484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_12
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 221
+        width: 1049
+        height: 1287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4c5f440ed46b400800000000000000
+      internalID: 339544447538021549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reindeer_Walk_Sprites_Game_Jam_no_bg_13
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 206
+        width: 1036
+        height: 1316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf6e6c282cbc2ac0800000000000000
+      internalID: -3878518298342690892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_0: -5465702571244874684
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_1: 2917298541857484913
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_10: -5977642438344999619
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_11: 8540521883905438484
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_12: 339544447538021549
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_13: -3878518298342690892
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_2: -3991576787758844422
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_3: -5743963472950858184
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_4: 2437520016284910176
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_5: 2851219554209691688
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_6: 632434229623023200
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_7: -3538112498842114835
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_8: 1930127531126605302
+      Reindeer_Walk_Sprites_Game_Jam_no_bg_9: 3525322568397804344
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

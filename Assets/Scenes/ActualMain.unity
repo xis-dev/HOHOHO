@@ -82372,11 +82372,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8694897537241100828, guid: 7900f6a47132f801283cf48593656373, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 2.1719
+      value: 1.4219
       objectReference: {fileID: 0}
     - target: {fileID: 8694897537241100828, guid: 7900f6a47132f801283cf48593656373, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.494
+      value: 0.869
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
