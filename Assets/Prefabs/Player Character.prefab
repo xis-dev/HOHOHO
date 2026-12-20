@@ -257,7 +257,7 @@ MonoBehaviour:
   invulnOnDamaged: 1.5
   damageLayers:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 17408
 --- !u!114 &-3508741942277910755
 MonoBehaviour:
   m_ObjectHideFlags: 0

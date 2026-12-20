@@ -264,7 +264,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.068776965, g: 1, b: 0, a: 1}
+  m_Color: {r: 1, g: 0, b: 0.00904727, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -407,6 +407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Elf
   moveSpeed: 1.5
   startFacingLeft: 0
+  startSpriteFlipped: 1
   turnAtLedges: 1
   turnAtWalls: 1
   lookAheadPos: {fileID: 8446032217038438580}
@@ -414,7 +415,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   lookAheadDistance: 0.65
-  groundCheckDistance: 1.25
+  groundCheckDistance: 0.5
   sightRange: 8
   onlySeeFront: 1
   numPresentsToSpawn: 2

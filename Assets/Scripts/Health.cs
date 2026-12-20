@@ -57,14 +57,7 @@ public class Health : MonoBehaviour
         }
         OnHealthChanged.Invoke(CurrentHealth, MaxHealth);
     }
-
-    public void DealDamageMaxHp(float amount)
-    {
-        MaxHealth -= amount;
-        Debug.Log(amount);
-        DealDamage(amount);
-    }
-
+    
     public void HealMaxHp(float amount)
     {
         MaxHealth += amount;

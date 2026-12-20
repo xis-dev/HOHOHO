@@ -8,6 +8,7 @@ public abstract class Enemy : MonoBehaviour
     [Header("Movement")]
     [SerializeField, Min(0f)] protected float moveSpeed = 1.5f;
     [SerializeField] protected bool startFacingLeft;
+    [SerializeField] protected bool startSpriteFlipped = true;
     [SerializeField] protected bool turnAtLedges = true;
     [SerializeField] protected bool turnAtWalls = true;
     [SerializeField] protected Transform lookAheadPos;
@@ -108,7 +109,7 @@ public abstract class Enemy : MonoBehaviour
     protected void SetFacing(int dir)
     {
         Facing = dir;
-        sr.flipX = dir < 0;
+        sr.flipX = startSpriteFlipped ? dir > 0 : dir < 0;
     }
 
     protected void FaceToward(float worldX)

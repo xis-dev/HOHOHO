@@ -309,7 +309,7 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""bc36a575-578e-4d31-8627-5ef9c657a50e"",
-                    ""path"": ""<Gamepad>/select"",
+                    ""path"": ""<Gamepad>/start"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

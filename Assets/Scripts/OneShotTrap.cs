@@ -5,8 +5,8 @@ public class OneShotTrap : CollisionDamageSource
 
     public override float Damage(Health health)
     {
-        var dmg = health.MaxHealth;
-        health.DealDamageMaxHp(dmg);
+        var dmg = health.CurrentHealth;
+        health.DealDamage(dmg);
         return dmg;
     }
 

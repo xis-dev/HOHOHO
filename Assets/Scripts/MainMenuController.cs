@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -17,6 +19,15 @@ public class MainMenuController : MonoBehaviour
 
     [SerializeField] private Button tutorialYes;
     [SerializeField] private Button tutorialNo;
+
+    [Header("Settings")] 
+    [SerializeField] private GameObject settingsRoot;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button settingsBackButton;
+    
+    [SerializeField] private AudioMixer volumeMixer;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private TMP_Dropdown inputUIDropdown;
     
 
     private void Awake()
@@ -30,6 +41,29 @@ public class MainMenuController : MonoBehaviour
         tutorialPrompt?.SetActive(false);
         tutorialYes?.onClick.AddListener(StartWithoutTutorial);
         tutorialNo?.onClick.AddListener(StartWithTutorial);
+        
+    }
+
+    private void ShowSettings()
+    {
+        settingsRoot?.SetActive(true);
+        mainPrompt?.SetActive(false);
+    }
+
+    private void SettingsBack()
+    {
+        settingsRoot?.SetActive(false);
+        mainPrompt?.SetActive(true);
+    }
+
+    private void VolumeChanged(float volume)
+    {
+        if (volumeMixer) volumeMixer.SetFloat("MasterVolume", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f);
+    }
+
+    private void UIDropdown(int idx)
+    {
+        
     }
 
     private void ShowTutorialPrompt()

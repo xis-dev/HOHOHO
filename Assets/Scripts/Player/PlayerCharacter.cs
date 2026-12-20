@@ -137,6 +137,8 @@ public class PlayerCharacter : MonoBehaviour
     {
         _health.HealMaxHp(1.0f);
         AddStackedPresent(pickup);
+        
+        GameManager.Instance.PlayerPresentPickup();
     }
 
 
